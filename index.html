@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SONG SẮC – Sách tô màu song ngữ Việt – Hàn</title>
+<!--
+  HƯỚNG DẪN NHANH (không cần biết code)
+  - Muốn đổi MÀU: sửa mã màu trong khối "ĐỔI MÀU Ở ĐÂY" ngay bên dưới.
+  - Muốn đổi LINK, ẢNH, CHỮ: sửa trong khối "SỬA LINK, ẢNH, CHỮ Ở ĐÂY" ngay sau khối màu.
+  - Chỉ sửa phần nằm giữa hai dấu ngoặc kép "...". Giữ nguyên dấu phẩy, dấu ngoặc.
+  - Phần còn lại của file không cần chạm vào.
+-->
+<style>
+/* ===== ĐỔI MÀU Ở ĐÂY ===== */
+/* Mỗi dòng là một màu. Chỉ thay mã màu (ví dụ #2A2358), giữ nguyên tên và dấu chấm phẩy. */
+:root {
+  --dem: #2A2358;        /* tím đêm đậm: nền trời */
+  --cham: #435186;       /* chàm tím: lớp trời giữa */
+  --dua-can: #6F6BC4;    /* tím dừa cạn: mây, lớp xa */
+  --oai-huong: #A99BE0;  /* tím oải hương: mây sáng, hoa tử đằng */
+  --hoa-ca: #AE6EAA;     /* tím hoa cà (như áo hanbok trên bìa): dòng phụ, chi tiết */
+  --tim-man: #601863;    /* tím mận (như chữ 콩쥐팥쥐): tên phần, chữ đậm */
+  --vang-kim: #EBC55E;   /* vàng kim: sao lấp lánh, viền, vòng trăng */
+  --vang-nhat: #F5D6A7;  /* vàng nhạt: ánh đèn lồng */
+  --kem: #FFFDEF;        /* kem sáng: chữ trên nền tối, thẻ */
+  --banner: #FFF6D6;     /* kem banner (như banner trên bìa) */
+  --giay: #F7EDD8;       /* giấy da: nền thân trang */
+  --bac-ha: #9FE3D6;     /* xanh bạc hà: lá non */
+  --ngoc: #3E8277;       /* xanh ngọc: lá đậm */
+  --ngoc-dam: #08565C;   /* xanh ngọc đậm: bóng lá */
+  --cam: #DA905E;        /* cam cá vàng: điểm nhấn vui */
+  --cam-dat: #924324;    /* cam nâu (như chữ Tấm Cám): nhấn chữ Việt */
+  --hong: #F4C3D8;       /* hồng phấn: hoa nhỏ, cánh hoa rơi */
+  --dao: #E9BFA9;        /* hồng đào: má mây, ánh hoàng hôn */
+  --troi: #D4F1FC;       /* xanh trời nhạt (như nền bìa) */
+  --than-cay: #5B3F4F;   /* nâu tím: thân cành cây */
+  --chu: #3A2348;        /* chữ thân bài */
+  --chu-phu: #6E5A7A;    /* chữ chú thích */
+}
+</style>
+<script>
+// ===== SỬA LINK, ẢNH, CHỮ Ở ĐÂY =====
+// Chỉ sửa chữ nằm giữa hai dấu ngoặc kép "...". Mỗi dòng kết thúc bằng dấu phẩy, đừng xoá.
+// Muốn xuống dòng trong một câu thì gõ \n (ví dụ "Tập 1\nTô thử").
+const SITE = {
+  links: {
+    form1: "https://forms.gle/ZqtJ9NWnsyGjdp1S8",   // link Google Form đăng ký nhận 4 trang tô thử
+    form2: "https://forms.gle/54wE2ZBh2vD79MtS8"    // link Google Form gửi tranh đã tô
+  },
+  images: {
+    // Ảnh trên Google Drive: chia sẻ ở chế độ "Bất kỳ ai có đường liên kết", rồi dán nguyên link chia sẻ
+    // (dạng https://drive.google.com/file/d/.../view) hoặc link dạng lh3 như hai dòng dưới đều được.
+    // Nếu đưa ảnh lên cùng thư mục với index.html thì chỉ cần ghi tên file, ví dụ "bia-viet.png".
+    coverVN: "https://lh3.googleusercontent.com/d/16SdXukGEPn-_83YbZmsApgwGlkAgzzqi",  // bìa Tấm Cám (khung dọc 2:3)
+    coverKR: "https://lh3.googleusercontent.com/d/1oRQ3qtRr3ApBki_GIygnjprRh3Qstyeu",  // bìa 콩쥐팥쥐 (khung dọc 2:3)
+    heroArt: "",              // tranh nền đầu trang nếu có; để trống thì dùng tranh SVG
+    coloringPages: [
+      // { src: "to-mau-1.png", caption: "Tấm cho cá bống ăn" },
+    ]
+  },
+  text: {
+    logo: "SONG SẮC",                 // tên lớn ở đầu trang
+    logoKo: "송색",                    // tên tiếng Hàn dưới logo
+    menu: ["Trang đầu", "Tô thử", "Cách đọc", "Lật sách", "Tranh tô màu", "Dành cho ai"], // 6 mục menu, đúng thứ tự các phần
+    hero: {
+      badge: "Tập 1\nTô thử\nmiễn phí",                // chữ trong huy hiệu tròn (3 dòng)
+      tagline: "Một cuốn sách, hai chiều đọc",          // khẩu hiệu
+      intro: "SONG SẮC là sách tranh tô màu song ngữ Việt – Hàn, gồm nhiều câu chuyện cổ tích. Mở từ bìa trước là bản tiếng Việt, lật ngược sách và mở từ bìa sau là bản tiếng Hàn. Câu chuyện nào cũng có lời song ngữ, kèm những bức tranh để bạn tô theo ý mình.", // đoạn giới thiệu
+      button1: "Nhận miễn phí 4 trang tô thử",          // nút chính (mở form1)
+      button2: "Gửi tranh đã tô"                         // nút phụ (mở form2)
+    },
+    cachDoc: {
+      title: "Cách đọc", sub: "읽는 방법",               // tên phần + dòng phụ tiếng Hàn
+      items: [                                           // 3 mục: tiêu đề (head) và nội dung (body)
+        { head: "Từ bìa trước – bản tiếng Việt", body: "Mở sách như bình thường để đọc các câu chuyện bằng tiếng Việt, có lời tiếng Hàn đi kèm. Hết truyện này lại sang truyện khác, truyện nào cũng có tranh để tô." },
+        { head: "Lật ngược sách – bản tiếng Hàn", body: "Xoay sách lại và mở từ bìa sau để đọc các câu chuyện bằng tiếng Hàn, có lời tiếng Việt đi kèm." },
+        { head: "Chính giữa – nơi hai chiều gặp nhau", body: "Đọc từ hai đầu, các câu chuyện nối tiếp nhau cho đến trang giữa sách." }
+      ]
+    },
+    latSach: {
+      title: "Lật sách", sub: "책 뒤집기",               // tên phần + dòng phụ
+      button: "Lật sách",                                // chữ trên nút lật
+      captionFront: "Bìa trước: Tấm Cám",                // chú thích khi thấy bìa trước
+      captionBack: "Bìa sau: 콩쥐팥쥐"                   // chú thích khi thấy bìa sau
+    },
+    tranhMau: { title: "Tranh tô màu", sub: "색칠 그림" }, // phần này tự ẩn khi chưa có ảnh trong coloringPages
+    danhChoAi: {
+      title: "Dành cho ai", sub: "누구를 위한 책",       // tên phần + dòng phụ
+      cards: [                                           // 3 thẻ
+        { head: "Người học tiếng Hàn", body: "Muốn đọc truyện ngắn có đối chiếu tiếng Việt, vừa tô màu thư giãn vừa nhớ từ." },
+        { head: "Người yêu văn hóa Việt – Hàn", body: "Thích cổ tích, sưu tầm sách đẹp hoặc đang tìm một món quà có ý nghĩa." },
+        { head: "Gia đình Việt – Hàn", body: "Muốn con lớn lên cùng cổ tích của cả bố lẫn mẹ, bằng cả hai ngôn ngữ." }
+      ]
+    },
+    toThu: {
+      title: "Tô thử miễn phí", sub: "무료 색칠 체험",    // tên phần + dòng phụ
+      intro: "Hai cảnh Tấm Cám, hai cảnh Kongjwi Patjwi. Tô một mình, tô cùng bạn bè hay cùng bé ở nhà đều được.", // đoạn mở đầu
+      steps: [                                           // 3 bước
+        { head: "Đăng ký 1 phút", body: "Điền form ngắn, không cần đăng nhập hay để lại email." },
+        { head: "Tải 4 trang tô thử", body: "Link tải hiện ra ngay sau khi bấm Gửi." },
+        { head: "Gửi tranh cho nhóm", body: "Tô xong rồi thì chụp ảnh gửi lại cho nhóm nhé! Viết thêm vài dòng cảm nhận nếu bạn thích. Bức tranh nào nhóm cũng háo hức được xem." }
+      ]
+    }
+  }
+};
+</script>
+<meta name="description" content="SONG SẮC – 송색: sách tranh tô màu song ngữ Việt – Hàn gồm nhiều câu chuyện cổ tích. Bìa trước là bản tiếng Việt, bìa sau là bản tiếng Hàn. Nhận miễn phí 4 trang tô thử.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SONG SẮC – Sách tô màu song ngữ Việt – Hàn">
+<meta property="og:description" content="Một cuốn sách, hai chiều đọc. Sách tranh tô màu song ngữ Việt – Hàn gồm nhiều câu chuyện cổ tích.">
+<meta property="og:image" content="https://lh3.googleusercontent.com/d/16SdXukGEPn-_83YbZmsApgwGlkAgzzqi">
+<meta name="theme-color" content="#2A2358">
+<link rel="icon" id="favicon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%232A2358'/%3E%3Cpath d='M32 10 38.4 24.4 54 26 42.2 36.4 45.6 52 32 44 18.4 52 21.8 36.4 10 26 25.6 24.4Z' fill='%23EBC55E'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Gowun+Dodum&family=Jua&family=Nunito:wght@400;700&display=swap">
+<style>
+/* ---------- Nền tảng ---------- */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:clamp(17px,.25vw + 16px,18px);line-height:1.7;color:var(--chu);background:var(--giay);overflow-x:hidden;--vine:clamp(16px,calc((100vw - 760px) / 2 - 24px),150px);--dh:clamp(170px,19vw,300px)}
+html.lb-open{overflow:hidden}
+img{display:block;max-width:100%}
+h1,h2,h3{margin:0}
+button{font:inherit;color:inherit}
+.ko{font-family:"Gowun Dodum","Nunito",sans-serif}
+.pl{white-space:pre-line}
+.sprite{position:absolute;width:0;height:0;overflow:hidden}
+:focus-visible{outline:3px solid var(--tim-man);outline-offset:3px;border-radius:10px}
+.dark :focus-visible,.topnav :focus-visible{outline-color:var(--vang-kim)}
+
+/* Màu cho hình vẽ SVG */
+.f-dem{fill:var(--dem)}.f-cham{fill:var(--cham)}.f-dua{fill:var(--dua-can)}.f-oai{fill:var(--oai-huong)}.f-hoaca{fill:var(--hoa-ca)}.f-timman{fill:var(--tim-man)}.f-vang{fill:var(--vang-kim)}.f-vnhat{fill:var(--vang-nhat)}.f-kem{fill:var(--kem)}.f-banner{fill:var(--banner)}.f-giay{fill:var(--giay)}.f-bac{fill:var(--bac-ha)}.f-ngoc{fill:var(--ngoc)}.f-ngocd{fill:var(--ngoc-dam)}.f-cam{fill:var(--cam)}.f-camdat{fill:var(--cam-dat)}.f-hong{fill:var(--hong)}.f-dao{fill:var(--dao)}.f-troi{fill:var(--troi)}.f-than{fill:var(--than-cay)}
+.s-than,.s-vang,.s-kem,.s-ngoc,.s-ngocd,.s-hoaca,.s-oai,.s-dua,.s-camdat,.s-cam,.s-hong,.s-timman,.s-dem,.s-troi{fill:none}
+.s-than{stroke:var(--than-cay)}.s-vang{stroke:var(--vang-kim)}.s-kem{stroke:var(--kem)}.s-ngoc{stroke:var(--ngoc)}.s-ngocd{stroke:var(--ngoc-dam)}.s-hoaca{stroke:var(--hoa-ca)}.s-oai{stroke:var(--oai-huong)}.s-dua{stroke:var(--dua-can)}.s-camdat{stroke:var(--cam-dat)}.s-cam{stroke:var(--cam)}.s-hong{stroke:var(--hong)}.s-timman{stroke:var(--tim-man)}.s-dem{stroke:var(--dem)}.s-troi{stroke:var(--troi)}
+.k-timman{stroke:var(--tim-man)}.k-than{stroke:var(--than-cay)}
+
+/* Thông báo lỗi SITE */
+.site-error{position:fixed;top:0;left:0;right:0;z-index:200;margin:0;padding:10px 16px;text-align:center;font-weight:700;font-size:15px;background:var(--banner);color:var(--tim-man);border-bottom:2px solid var(--vang-kim)}
+
+/* ---------- Menu ---------- */
+.topnav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:14px 20px;transition:background-color .35s,box-shadow .35s,padding .35s}
+.topnav.solid{background:var(--dem);background:color-mix(in srgb,var(--dem) 90%,transparent);box-shadow:0 6px 24px color-mix(in srgb,var(--dem) 35%,transparent);padding-block:6px}
+.nav-list{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:2px clamp(8px,1.8vw,28px)}
+.nav-list a{position:relative;display:inline-block;padding:8px 4px;color:var(--kem);text-decoration:none;font-weight:700;font-size:13px;letter-spacing:.18em;text-transform:uppercase;white-space:nowrap}
+.nav-list a::after{content:"";position:absolute;left:4px;right:calc(4px + .18em);bottom:3px;height:1.5px;background:var(--vang-kim);transform:scaleX(0);transition:transform .3s}
+.nav-list a:hover::after,.nav-list a.active::after{transform:scaleX(1)}
+.nav-brand,.nav-toggle{display:none}
+@media (max-width:1000px){.nav-list a{letter-spacing:.1em}}
+
+/* ---------- Tranh đầu trang ---------- */
+.top{position:relative}
+.hero{--cw:clamp(130px,min(17vw,30svh),270px);position:relative;height:100vh;height:100svh;min-height:600px;overflow:hidden;color:var(--kem);
+  background:radial-gradient(ellipse 55% 45% at 50% 30%,color-mix(in srgb,var(--oai-huong) 28%,transparent),transparent 72%),linear-gradient(180deg,var(--dem) 0%,var(--dem) 22%,var(--cham) 62%,var(--dua-can) 100%)}
+.sky{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.hero-art{position:absolute;inset:0;z-index:0}
+.hero-img{width:100%;height:100%;object-fit:cover}
+.hero-veil{position:absolute;inset:0;z-index:0;background:var(--dem);opacity:0;pointer-events:none}
+.hero.has-art .hero-veil{opacity:.45}
+.hero.has-art .sky,.hero.has-art .moon,.hero.has-art .cloud{display:none}
+.moon{position:absolute;z-index:0;left:0;right:0;margin-inline:auto;top:max(58px,7%);width:min(50vmin,470px);aspect-ratio:1}
+.moon svg{position:absolute;inset:0;width:100%;height:100%}
+.moon-rings{animation:spin 120s linear infinite}
+.moon-rings2{animation:spin 180s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.cloud{position:absolute;left:0;top:var(--top);width:var(--w);z-index:var(--z,0);animation:drift var(--dur) linear var(--dl) infinite;will-change:transform;pointer-events:none}
+.cloud svg{display:block;width:100%;height:auto}
+@keyframes drift{from{transform:translateX(-105%)}to{transform:translateX(100vw)}}
+.tw{animation:tw var(--d,3s) ease-in-out var(--dl,0s) infinite}
+@keyframes tw{0%,100%{opacity:.25}50%{opacity:1}}
+.bank{position:absolute;left:0;right:0;bottom:-1px;height:clamp(70px,14%,150px);z-index:1;pointer-events:none}
+.bank svg{display:block;width:100%;height:100%}
+.hero-stage{position:absolute;inset:0;z-index:2;pointer-events:none}
+.hero-covers{position:absolute;inset:0}
+.hc{position:absolute;width:var(--cw);animation:bob 7s ease-in-out infinite}
+.hc-l{left:7vw;top:18%}
+.hc-r{right:7vw;top:14%;animation-delay:-3.5s}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.hc-card{padding:7px;background:var(--kem);border-radius:14px;box-shadow:0 0 0 2px var(--vang-kim),0 22px 44px color-mix(in srgb,var(--dem) 60%,transparent);transform:rotate(-7deg)}
+.hc-r .hc-card{transform:rotate(6deg)}
+.cover-frame{position:relative;aspect-ratio:2/3;border-radius:8px;overflow:hidden;background:var(--troi)}
+.cover-frame img,.cover-frame svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.hero-title{position:absolute;left:0;right:0;bottom:max(15%,96px);margin-inline:auto;width:min(92vw,760px);text-align:center}
+.logo{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:clamp(56px,9vw,96px);line-height:1;letter-spacing:.04em;color:var(--kem);-webkit-text-stroke:3px var(--vang-kim);paint-order:stroke fill;text-shadow:0 6px 0 var(--tim-man),0 14px 30px color-mix(in srgb,var(--dem) 70%,transparent)}
+.logo-ko{margin:.15em 0 .45em;font-family:"Jua",sans-serif;font-size:clamp(26px,3vw,38px);line-height:1.1;letter-spacing:.25em;color:var(--vang-kim)}
+.logo-ko .ko{font-family:"Jua",sans-serif}
+.ribbon:empty,.badge:has(span:empty){display:none}
+.ribbon{display:inline-block;margin:0;padding:7px 40px 9px;background:var(--banner);color:var(--tim-man);font-family:"Baloo 2",sans-serif;font-weight:600;font-size:clamp(15px,1.7vw,22px);line-height:1.3;clip-path:polygon(0 0,100% 0,calc(100% - 16px) 50%,100% 100%,0 100%,16px 50%)}
+.badge{position:absolute;left:3.5vw;top:57%;z-index:3;margin:0;width:clamp(84px,10.5vw,140px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;text-align:center;padding:10px;
+  background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--tim-man) 72%,var(--hoa-ca)),var(--tim-man) 60%,color-mix(in srgb,var(--tim-man) 70%,var(--dem)));
+  border:3px solid var(--vang-kim);box-shadow:0 12px 28px color-mix(in srgb,var(--dem) 55%,transparent);transform:rotate(-12deg);color:var(--kem);font-family:"Baloo 2",sans-serif;font-weight:800;font-size:clamp(13px,1.5vw,21px);line-height:1.08}
+.badge::before{content:"";position:absolute;inset:6px;border-radius:50%;border:1.5px dashed color-mix(in srgb,var(--vang-kim) 80%,transparent)}
+.hero.off *{animation-play-state:paused!important}
+
+/* Cành cây chuyển cảnh */
+.divider{position:relative;z-index:3;height:var(--dh);margin-top:-2px;margin-bottom:calc(-1 * var(--dh));pointer-events:none}
+.divider svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+
+/* ---------- Thân trang nền giấy ---------- */
+.paper{position:relative;padding-bottom:30px;background-color:var(--giay);
+  background-image:
+    radial-gradient(circle 320px at 50% 50%,color-mix(in srgb,var(--dao) 16%,transparent),transparent),
+    radial-gradient(circle 380px at 50% 50%,color-mix(in srgb,var(--oai-huong) 10%,transparent),transparent),
+    repeating-linear-gradient(115deg,color-mix(in srgb,var(--than-cay) 3%,transparent) 0 1px,transparent 1px 7px),
+    repeating-linear-gradient(28deg,color-mix(in srgb,var(--than-cay) 2.5%,transparent) 0 1px,transparent 1px 11px);
+  background-size:900px 900px,1100px 1100px,auto,auto;background-position:-200px 0,420px 560px,0 0,0 0}
+.paper-1{padding-top:calc(var(--dh) - 2px)}
+.paper-2{padding-bottom:clamp(60px,8vw,110px)}
+.vine{position:absolute;top:0;bottom:0;width:var(--vine);pointer-events:none;overflow:hidden}
+.vine-l{left:0}.vine-r{right:0}
+.paper-1 .vine{-webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 160px),transparent);mask-image:linear-gradient(180deg,#000 calc(100% - 160px),transparent)}
+.vine svg{display:block}
+.wrap{position:relative;z-index:2;width:min(760px,calc(100% - 2 * var(--vine) - 24px));margin-inline:auto}
+.center{text-align:center}
+
+/* Tiêu đề phần */
+.sec{position:relative;padding-block:clamp(56px,8vw,104px);scroll-margin-top:40px}
+.sec-head{text-align:center;margin-bottom:clamp(30px,4.5vw,52px)}
+.sec-title{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:clamp(40px,6vw,64px);line-height:1.12;letter-spacing:.04em;color:var(--tim-man)}
+.sec-sub{margin:.35em 0 0;font-family:"Jua",sans-serif;font-size:clamp(16px,1.6vw,20px);letter-spacing:.12em;color:var(--hoa-ca)}
+.sec-sub .ko{font-family:"Jua",sans-serif}
+.sec-sub::before{content:"〔"}.sec-sub::after{content:"〕"}
+.rule{position:relative;display:block;width:min(190px,50%);height:16px;margin:14px auto 0}
+.rule::before{content:"";position:absolute;left:0;right:0;top:50%;height:1.5px;background:linear-gradient(90deg,transparent,var(--vang-kim) 22%,var(--vang-kim) 78%,transparent)}
+.rule::after{content:"";position:absolute;left:50%;top:0;width:16px;height:16px;margin-left:-8px;background:var(--vang-kim);clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%)}
+.dark .sec-title{-webkit-text-stroke:3.5px var(--vang-kim);paint-order:stroke fill;text-shadow:0 0 22px color-mix(in srgb,var(--kem) 30%,transparent)}
+.dark .sec-sub{color:color-mix(in srgb,var(--hoa-ca) 65%,var(--kem))}
+
+/* Đoạn mở đầu dưới cành cây */
+.intro{padding:clamp(6px,2vw,24px) 0 clamp(36px,5vw,64px);text-align:center;scroll-margin-top:80px}
+.tagline{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:clamp(32px,5vw,54px);line-height:1.15;letter-spacing:.01em;color:var(--tim-man);margin-bottom:.45em}
+.lead{max-width:62ch;margin:0 auto}
+.intro .lead,.night .lead{text-align:center}
+.cta{margin-top:30px}
+.btn-row{display:flex;flex-wrap:wrap;justify-content:center;gap:16px}
+
+/* Nút */
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 28px;border-radius:999px;border:2px solid;font-family:"Baloo 2",sans-serif;font-weight:800;font-size:18px;line-height:1.2;text-align:center;text-decoration:none;cursor:pointer;transition:background-color .25s,box-shadow .25s,transform .25s,border-color .25s}
+.btn-main{background:var(--tim-man);color:var(--kem);border-color:var(--vang-kim);box-shadow:0 5px 0 color-mix(in srgb,var(--tim-man) 55%,var(--dem)),0 10px 22px color-mix(in srgb,var(--tim-man) 25%,transparent)}
+.btn-main:hover,.btn-main:focus-visible{background:color-mix(in srgb,var(--tim-man) 76%,var(--hoa-ca));transform:translateY(-2px);box-shadow:0 5px 0 color-mix(in srgb,var(--tim-man) 55%,var(--dem)),0 0 0 4px color-mix(in srgb,var(--vang-kim) 30%,transparent),0 0 28px color-mix(in srgb,var(--vang-kim) 55%,transparent)}
+.btn-alt{background:var(--banner);color:var(--tim-man);border-color:var(--oai-huong);box-shadow:0 5px 0 color-mix(in srgb,var(--oai-huong) 55%,transparent)}
+.btn-alt:hover,.btn-alt:focus-visible{background:var(--kem);border-color:var(--hoa-ca);transform:translateY(-2px)}
+.btn:focus-visible{border-radius:999px;outline-offset:4px}
+.spark{position:absolute;width:14px;height:14px;background:var(--vang-kim);clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);transform:scale(0);transition:transform .35s cubic-bezier(.3,1.7,.5,1);pointer-events:none}
+.spark.a{top:-9px;right:16%}.spark.b{bottom:-7px;left:14%;width:10px;height:10px;transition-delay:.05s}.spark.c{top:28%;right:-9px;width:9px;height:9px;transition-delay:.1s}
+.btn-main:hover .spark,.btn-main:focus-visible .spark{transform:scale(1) rotate(45deg)}
+.btn.is-off{opacity:.45;cursor:not-allowed;pointer-events:none;box-shadow:none}
+
+/* ---------- Cách đọc ---------- */
+.read-list{list-style:none;margin:0;padding:0;display:grid;gap:30px;position:relative}
+.read-list::before{content:"";position:absolute;left:39px;top:44px;bottom:44px;border-left:2px dashed color-mix(in srgb,var(--hoa-ca) 55%,transparent)}
+.read-item{position:relative;display:grid;grid-template-columns:80px minmax(0,1fr);gap:22px;align-items:start}
+.read-icon{width:80px;height:80px;border-radius:50%;display:grid;place-items:center;background:var(--banner);border:2px solid var(--vang-kim);box-shadow:0 0 0 6px var(--giay),0 8px 18px color-mix(in srgb,var(--tim-man) 15%,transparent)}
+.read-icon svg{width:62px;height:62px}
+.item-head{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:clamp(21px,2.2vw,25px);line-height:1.25;color:var(--tim-man);margin:8px 0 4px}
+.item-head .ko,.flip-cap .ko,.tagline .ko,.card h3 .ko,.step h3 .ko{font-family:"Jua",sans-serif;font-weight:400}
+.item-body{margin:0;max-width:62ch}
+
+/* ---------- Cành vắt ngang, đèn lồng, cửa sổ ---------- */
+.cross{--ch:clamp(150px,13vw,200px);position:relative;height:var(--ch);pointer-events:none}
+.cross>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.swing{animation:swing 5.5s ease-in-out infinite alternate;transform-box:view-box;transform-origin:0 0}
+@keyframes swing{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+.tree-window{position:absolute;top:0;height:100%;aspect-ratio:4/5;right:max(4px,calc(var(--vine) / 2 - var(--ch) * .4))}
+.tree-window svg{display:block;width:100%;height:100%}
+
+/* ---------- Lật sách ---------- */
+.flip-stage{position:relative;width:min(500px,92%);aspect-ratio:1;margin:0 auto;display:grid;place-items:center}
+.flip-ring{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 50% 40%,var(--kem),var(--banner) 55%,color-mix(in srgb,var(--oai-huong) 28%,var(--banner)) 100%);box-shadow:inset 0 0 0 10px color-mix(in srgb,var(--giay) 60%,transparent),0 20px 50px color-mix(in srgb,var(--tim-man) 16%,transparent)}
+.ring-svg{position:absolute;inset:-5%;width:110%;height:110%;z-index:2;pointer-events:none}
+.book{position:relative;z-index:1;width:40%;aspect-ratio:2/3;padding:0;border:0;background:none;cursor:pointer;perspective:1400px;border-radius:6px 14px 14px 6px;transition:translate .3s}
+.book:hover{translate:0 -4px}
+.book-inner{position:absolute;inset:0;display:block;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.45,.05,.25,1)}
+.book.flipped .book-inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;display:block;overflow:hidden;border-radius:4px 12px 12px 4px;background:var(--troi);-webkit-backface-visibility:hidden;backface-visibility:hidden;box-shadow:0 16px 30px color-mix(in srgb,var(--tim-man) 30%,transparent),0 0 0 2px var(--kem),0 0 0 3.5px var(--vang-kim)}
+.face.back{transform:rotateY(180deg)}
+.face img,.face svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.face::after{content:"";position:absolute;inset:0 auto 0 0;width:12%;background:linear-gradient(90deg,color-mix(in srgb,var(--dem) 28%,transparent),transparent);pointer-events:none}
+.face.back::after{inset:0 0 0 auto;background:linear-gradient(270deg,color-mix(in srgb,var(--dem) 28%,transparent),transparent)}
+.flip-cap{margin:26px 0 14px;min-height:1.5em;text-align:center;font-family:"Baloo 2",sans-serif;font-weight:600;font-size:clamp(19px,2vw,22px);color:var(--tim-man)}
+
+/* ---------- Tranh tô màu ---------- */
+.strip{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;padding:22px 10px 26px;scrollbar-width:thin;scrollbar-color:var(--oai-huong) transparent;overscroll-behavior-x:contain}
+.cp{flex:0 0 clamp(200px,44%,290px);margin:0;scroll-snap-align:center}
+.cp-btn{display:block;width:100%;padding:10px;background:var(--kem);border:2px solid var(--oai-huong);border-radius:20px;box-shadow:0 10px 22px color-mix(in srgb,var(--tim-man) 14%,transparent);cursor:zoom-in;transform:rotate(-2deg);transition:transform .3s}
+.cp:nth-child(even) .cp-btn{transform:rotate(2deg)}
+.cp-btn:hover{transform:rotate(0) translateY(-4px)}
+.cp-btn img{width:100%;aspect-ratio:3/4;object-fit:contain;background:var(--kem);border-radius:12px}
+.cp-btn.broken img{opacity:0}
+.cp-btn.broken{background:repeating-linear-gradient(45deg,var(--kem) 0 10px,var(--banner) 10px 20px)}
+.cp figcaption{margin-top:12px;text-align:center;font-family:"Baloo 2",sans-serif;font-weight:600;font-size:17px;line-height:1.35;color:var(--tim-man)}
+.gal-ctrl{display:flex;justify-content:center;gap:16px;margin-top:6px}
+.gal-nav{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--banner);border:2px solid var(--oai-huong);cursor:pointer;transition:background-color .2s,border-color .2s}
+.gal-nav:hover{background:var(--kem);border-color:var(--hoa-ca)}
+.gal-nav svg{width:22px;height:22px}
+.lightbox{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:24px}
+.lightbox[hidden]{display:none}
+.lb-backdrop{position:absolute;inset:0;background:var(--dem);background:color-mix(in srgb,var(--dem) 90%,transparent)}
+.lb-fig{position:relative;margin:0;max-width:min(900px,100%);display:flex;flex-direction:column;align-items:center;gap:14px}
+.lb-fig img{max-width:100%;max-height:calc(100svh - 150px);object-fit:contain;padding:10px;background:var(--kem);border:2px solid var(--vang-kim);border-radius:18px}
+.lb-fig figcaption{color:var(--kem);font-family:"Baloo 2",sans-serif;font-weight:600;font-size:19px;text-align:center}
+.lb-close{position:absolute;top:14px;right:14px;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--tim-man);border:2px solid var(--vang-kim);cursor:pointer}
+.lb-close svg{width:22px;height:22px}
+
+/* ---------- Dành cho ai ---------- */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:22px}
+.card{background:var(--kem);border:2px solid var(--oai-huong);border-radius:32px;padding:28px 22px 26px;text-align:center;box-shadow:0 10px 0 color-mix(in srgb,var(--oai-huong) 32%,transparent)}
+.card-ill{width:96px;height:96px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;background:var(--troi);border:2px solid var(--vang-kim)}
+.card-ill svg{width:76px;height:76px}
+.card h3{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:21px;line-height:1.25;color:var(--tim-man);margin-bottom:8px}
+.card p{margin:0;font-size:17px;line-height:1.6}
+
+/* ---------- Tô thử: trời tối dần ---------- */
+.night{position:relative;color:var(--kem);padding:clamp(250px,26vw,310px) 0 clamp(300px,30vw,360px);background:linear-gradient(180deg,var(--giay) 0,var(--dao) 70px,var(--hoa-ca) 140px,var(--dua-can) 195px,var(--cham) 245px,var(--dem) 320px,var(--dem) 100%)}
+.night-branch{position:absolute;left:0;right:0;top:0;height:clamp(130px,12vw,170px);pointer-events:none}
+.night-branch svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.night-stars{position:absolute;left:0;top:230px;width:100%;height:calc(100% - 480px);pointer-events:none}
+.night::after{content:"";position:absolute;left:0;right:0;bottom:0;height:260px;pointer-events:none;background:linear-gradient(180deg,var(--dem) 0,var(--cham) 30%,var(--dua-can) 50%,var(--hoa-ca) 66%,var(--dao) 82%,var(--giay) 100%)}
+.night-branch.bottom{top:auto;bottom:clamp(50px,6vw,80px);z-index:1}
+.steps{list-style:none;margin:40px 0 44px;padding:0;display:grid;gap:28px;position:relative}
+.steps::before{content:"";position:absolute;left:35px;top:40px;bottom:40px;border-left:2px dashed color-mix(in srgb,var(--vang-kim) 55%,transparent)}
+.step{position:relative;display:grid;grid-template-columns:72px minmax(0,1fr);gap:20px;align-items:start}
+.step-num{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;background:var(--vang-kim);color:var(--tim-man);font-family:"Baloo 2",sans-serif;font-weight:800;font-size:36px;line-height:1;box-shadow:0 0 0 6px color-mix(in srgb,var(--vang-kim) 25%,transparent),0 0 30px color-mix(in srgb,var(--vang-kim) 35%,transparent)}
+.step h3{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:clamp(21px,2.2vw,25px);line-height:1.25;color:var(--kem);margin:10px 0 4px}
+.step p{margin:0;max-width:62ch;color:color-mix(in srgb,var(--kem) 88%,var(--oai-huong))}
+
+/* ---------- Cánh hoa rơi ---------- */
+.fall{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.fp{position:absolute;top:0;left:var(--x);width:var(--s);height:var(--s);opacity:0;animation:fall var(--d) linear var(--dl) infinite;will-change:transform,opacity}
+.fp>i{display:block;width:100%;height:100%;animation:sway var(--sd) ease-in-out var(--sdl) infinite alternate}
+.fp svg{display:block;width:100%;height:100%}
+@keyframes fall{0%{transform:translate3d(0,-8vh,0);opacity:0}6%{opacity:.95}92%{opacity:.95}100%{transform:translate3d(0,108vh,0);opacity:0}}
+@keyframes sway{from{transform:translateX(calc(var(--a) * -1)) rotate(-30deg)}to{transform:translateX(var(--a)) rotate(40deg)}}
+
+/* ---------- Điện thoại / máy tính bảng dọc ---------- */
+@media (max-width:760px),(max-aspect-ratio:4/5){
+  .hero{height:80vh;height:80svh;min-height:540px;--cw:min(27vw,19svh,200px)}
+  .moon{top:max(56px,6%);width:min(64vw,40svh,440px)}
+  .hero-stage{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:clamp(12px,2.4svh,26px);padding:0 14px max(12%,64px)}
+  .hero-covers{position:relative;inset:auto;display:flex;justify-content:center;gap:clamp(10px,3vw,26px)}
+  .hc{position:relative;left:auto;right:auto;top:auto}
+  .hero-title{position:relative;bottom:auto;width:100%}
+  .logo{font-size:clamp(52px,14vw,90px)}
+  .badge{left:12px;top:68px;width:clamp(78px,19vw,116px);font-size:clamp(13px,3.2vw,17px);padding:8px}
+}
+@media (max-width:760px){
+  .topnav{justify-content:space-between;padding:8px 12px}
+  .topnav.solid{padding-block:6px}
+  .nav-brand{display:block;font-family:"Baloo 2",sans-serif;font-weight:800;font-size:20px;letter-spacing:.06em;color:var(--kem);text-decoration:none;padding:6px 4px}
+  .nav-toggle{display:grid;place-content:center;gap:5px;width:48px;height:48px;padding:0;border-radius:50%;cursor:pointer;border:1.5px solid color-mix(in srgb,var(--vang-kim) 75%,transparent);background:color-mix(in srgb,var(--dem) 55%,transparent)}
+  .nav-toggle span{display:block;width:20px;height:2px;border-radius:2px;background:var(--kem);transition:transform .3s,opacity .3s}
+  .topnav.open .nav-toggle span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .topnav.open .nav-toggle span:nth-child(2){opacity:0}
+  .topnav.open .nav-toggle span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  .nav-list{display:none;position:absolute;top:calc(100% + 6px);left:10px;right:10px;flex-direction:column;flex-wrap:nowrap;gap:0;padding:10px;background:var(--dem);border:1.5px solid var(--vang-kim);border-radius:24px;box-shadow:0 18px 40px color-mix(in srgb,var(--dem) 50%,transparent)}
+  .topnav.open .nav-list{display:flex}
+  .nav-list a{display:block;padding:13px 16px;font-size:15px;letter-spacing:.12em}
+  .nav-list a::after{left:16px;right:auto;width:28px}
+  .read-list::before{left:31px}
+  .read-item{grid-template-columns:64px minmax(0,1fr);gap:16px}
+  .read-icon{width:64px;height:64px}.read-icon svg{width:50px;height:50px}
+  .steps::before{left:29px}
+  .step{grid-template-columns:60px minmax(0,1fr);gap:16px}
+  .step-num{width:60px;height:60px;font-size:30px}
+}
+@media (max-width:520px){
+  .btn-row .btn{width:100%}
+  .tree-window{aspect-ratio:3/4}
+}
+
+/* Tạm dừng khi tab bị ẩn */
+.paused *,.paused *::before,.paused *::after{animation-play-state:paused!important}
+
+/* Người dùng muốn giảm chuyển động */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .fp{transform:translateY(var(--y0));opacity:.85}
+  .fp:nth-child(n+6){display:none}
+}
+</style>
+</head>
+<body>
+<p id="siteError" class="site-error" role="alert" hidden></p>
+
+<!-- Kho hình vẽ dùng chung -->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <defs id="defs">
+    <radialGradient id="glow">
+      <stop offset="0" style="stop-color:var(--vang-nhat);stop-opacity:.8"/>
+      <stop offset=".45" style="stop-color:var(--vang-nhat);stop-opacity:.3"/>
+      <stop offset="1" style="stop-color:var(--vang-nhat);stop-opacity:0"/>
+    </radialGradient>
+    <path id="spark" d="M0 -10C1 -3 3 -1 10 0C3 1 1 3 0 10C-1 3 -3 1 -10 0C-3 -1 -1 -3 0 -10Z"/>
+    <path id="lft" d="M0 0C4 -5 12 -5 16 0C12 5 4 5 0 0Z"/>
+    <g id="leafc">
+      <path class="s-ngocd" stroke-width="1.5" stroke-linecap="round" d="M0 0Q30 -4 60 -2"/>
+      <use href="#lft" class="f-ngoc" transform="translate(11 -1) rotate(-55)"/>
+      <use href="#lft" class="f-bac" transform="translate(11 -1) rotate(50)"/>
+      <use href="#lft" class="f-bac" transform="translate(24 -2.3) rotate(-52)"/>
+      <use href="#lft" class="f-ngoc" transform="translate(24 -2.3) rotate(48)"/>
+      <use href="#lft" class="f-ngoc" transform="translate(37 -2.8) rotate(-48)"/>
+      <use href="#lft" class="f-bac" transform="translate(37 -2.8) rotate(45)"/>
+      <use href="#lft" class="f-bac" transform="translate(49 -2.6) rotate(-42)"/>
+      <use href="#lft" class="f-ngoc" transform="translate(49 -2.6) rotate(40)"/>
+      <use href="#lft" class="f-bac" transform="translate(59 -2) rotate(-4) scale(1.1)"/>
+    </g>
+    <g id="bloom">
+      <circle cy="-3.2" r="2.6" class="f-hong"/><circle cx="3" cy="-1" r="2.6" class="f-hong"/><circle cx="1.9" cy="2.6" r="2.6" class="f-hong"/><circle cx="-1.9" cy="2.6" r="2.6" class="f-hong"/><circle cx="-3" cy="-1" r="2.6" class="f-hong"/><circle r="1.6" class="f-vang"/>
+    </g>
+    <path id="curl" class="s-ngoc" stroke-width="1.4" stroke-linecap="round" d="M0 0C7 -2 12 -9 9 -15C7 -19 1 -18 1 -13C1 -10 5 -10 5 -12.5"/>
+    <g id="petalW"><path class="f-oai" d="M0 -8C6 -6 7 3 0 8C-7 3 -6 -6 0 -8Z"/><path class="f-dua" opacity=".55" d="M0 -5C3 -3 3 2 0 5Z"/></g>
+    <g id="petalH"><path class="f-hong" d="M0 8C-8 2 -7 -7 -2 -7C-1 -7 0 -6 0 -5C0 -6 1 -7 2 -7C7 -7 8 2 0 8Z"/></g>
+    <g id="leafS"><path class="f-bac" d="M-8 6C-8 -4 0 -9 8 -8C8 2 0 8 -8 6Z"/><path class="s-ngoc" stroke-width=".9" d="M-7 5L6 -6"/></g>
+    <g id="cloudA">
+      <path style="fill:var(--cloud,var(--oai-huong))" d="M30 80C10 80 6 58 26 54C22 32 50 22 64 38C70 14 108 8 120 32C134 16 170 20 170 46C196 42 212 68 194 78C190 81 182 82 174 82L36 82C33 82 31 81 30 80Z"/>
+      <path class="s-kem" stroke-width="3" stroke-linecap="round" opacity=".5" d="M66 54c-9 0-11-12-2-13c7-1 9 8 3 9M126 50c-10 0-12-14-2-15c8-1 10 9 3 10M174 64c-7 0-9-10-1-11c6 0 7 7 2 8M44 72Q110 64 182 72"/>
+    </g>
+    <g id="cloudF">
+      <use href="#cloudA"/>
+      <path class="s-timman" stroke-width="2.6" stroke-linecap="round" d="M96 60q4 4 8 0M120 60q4 4 8 0M106 68q6 5 12 0"/>
+      <ellipse cx="90" cy="68" rx="6" ry="3.4" class="f-dao" opacity=".9"/><ellipse cx="134" cy="68" rx="6" ry="3.4" class="f-dao" opacity=".9"/>
+    </g>
+    <g id="cloudB">
+      <path style="fill:var(--cloud,var(--dua-can))" d="M24 76C6 74 8 52 28 52C30 34 56 30 68 44C78 24 112 24 118 44C128 34 150 38 150 54C170 50 180 72 164 78C160 80 154 80 150 80L30 80C27 80 25 78 24 76Z"/>
+      <path class="s-kem" stroke-width="2.6" stroke-linecap="round" opacity=".45" d="M70 58c-8 0-10-11-2-12c6-1 8 7 3 8M120 56c-7 0-9-10-1-11c6 0 7 7 2 8M40 70Q96 63 156 70"/>
+    </g>
+    <!-- Đèn lồng Hội An (điểm treo ở 0,0) -->
+    <g id="lanHA">
+      <circle cy="72" r="64" fill="url(#glow)"/>
+      <path class="s-than" stroke-width="2" d="M0 0V30"/>
+      <rect x="-10" y="28" width="20" height="8" rx="2" class="f-vang"/>
+      <ellipse cy="72" rx="32" ry="36" class="f-cam"/>
+      <ellipse cy="72" rx="19" ry="27" class="f-vnhat" opacity=".75"/>
+      <path class="s-camdat" stroke-width="1.6" d="M0 36V108M-15 38C-24 56 -24 88 -15 106M15 38C24 56 24 88 15 106M-28 54C-34 66 -34 78 -28 90M28 54C34 66 34 78 28 90"/>
+      <path class="s-hong" stroke-width="3" opacity=".9" d="M-30 62Q0 68 30 62M-30 84Q0 90 30 84"/>
+      <rect x="-10" y="105" width="20" height="7" rx="2" class="f-vang"/>
+      <path class="s-hoaca" stroke-width="2" stroke-linecap="round" d="M0 112V140M-4 115V135M4 115V135"/>
+      <circle cy="115" r="3" class="f-hoaca"/>
+    </g>
+    <!-- Đèn lồng Hàn Quốc (청사초롱) -->
+    <g id="lanKR">
+      <circle cy="76" r="62" fill="url(#glow)"/>
+      <path class="s-than" stroke-width="2" d="M0 0V26"/>
+      <path class="f-timman" d="M-14 24H14L25 36H-25Z"/>
+      <rect x="-22" y="36" width="44" height="26" class="f-cham"/>
+      <rect x="-22" y="62" width="44" height="52" class="f-camdat"/>
+      <rect x="-11" y="40" width="22" height="70" rx="3" class="f-vnhat" opacity=".6"/>
+      <path class="s-vang" stroke-width="1.4" d="M-22 36V114M22 36V114M-8 36V114M8 36V114"/>
+      <path class="f-timman" d="M-25 114H25L14 123H-14Z"/>
+      <path class="s-cam" stroke-width="2" stroke-linecap="round" d="M0 123V152M-5 126V147M5 126V147"/>
+      <circle cy="126" r="3" class="f-vang"/>
+    </g>
+    <!-- Chiếc hài Việt (mũi cong) -->
+    <g id="shoeVN">
+      <path class="f-camdat" d="M8 41C8 35 13 33 19 34L40 34C47 34 52 29 56 21C60 26 60 35 55 41C51 46 44 48 36 48L16 48C11 48 8 46 8 41Z"/>
+      <path class="f-cam" opacity=".55" d="M10 40C10 37 13 36 18 36.5L40 36.5C46 36.5 51 33 54 28C55 33 53 38 50 41C46 44 41 45 35 45L17 45C13 45 10 43 10 40Z"/>
+      <ellipse cx="20" cy="34.5" rx="10" ry="2.6" class="f-than"/>
+      <path class="s-vang" stroke-width="1.4" stroke-linecap="round" d="M9 46C14 49 40 50 50 45"/>
+      <circle cx="36" cy="40" r="3.2" class="f-hong"/><circle cx="36" cy="40" r="1.3" class="f-vang"/>
+      <circle cx="28.5" cy="41" r="1.3" class="f-vang"/><circle cx="43.5" cy="39" r="1.3" class="f-vang"/>
+      <circle cx="56" cy="21" r="2.2" class="f-vang"/>
+    </g>
+    <!-- Chiếc giày hoa Hàn (꽃신) -->
+    <g id="shoeKR">
+      <path class="f-hoaca" d="M6 37C9 45 19 48 32 48C45 48 53 44 58 33C59 29 57 28 55 30C51 34 46 36 40 36L14 36C9 36 6 35 6 37Z"/>
+      <path class="f-ngoc" d="M8 37.5C10 36.5 12 36 14 36L40 36C46 36 51 34 55 30C54 34 51 38 46 39.5C40 41 20 41 12 40C10 39.6 8.5 38.8 8 37.5Z"/>
+      <ellipse cx="25" cy="36" rx="12" ry="2.2" class="f-than"/>
+      <use href="#bloom" transform="translate(44 43) scale(.95)"/>
+      <path class="s-vang" stroke-width="1.2" stroke-linecap="round" opacity=".9" d="M14 45C22 47.5 34 47.5 44 46.5"/>
+    </g>
+  </defs>
+</svg>
+
+<nav class="topnav" id="topnav" aria-label="Menu chính">
+  <a class="nav-brand" href="#trang-dau" data-t="logo"></a>
+  <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navList" aria-label="Mở menu"><span></span><span></span><span></span></button>
+  <ul class="nav-list" id="navList"></ul>
+</nav>
+
+<main>
+  <section id="trang-dau" class="top" aria-labelledby="h-logo">
+    <div class="hero dark" id="hero">
+      <svg class="sky" id="sky" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"></svg>
+      <div class="hero-art" id="heroArt"></div>
+      <div class="hero-veil"></div>
+
+      <div class="moon" aria-hidden="true">
+        <svg viewBox="-200 -200 400 400" focusable="false">
+          <defs>
+            <radialGradient id="moonG" cx="42%" cy="38%" r="70%">
+              <stop offset="0" style="stop-color:var(--kem)"/>
+              <stop offset=".55" style="stop-color:var(--banner)"/>
+              <stop offset="1" style="stop-color:var(--vang-nhat)"/>
+            </radialGradient>
+            <radialGradient id="moonHalo">
+              <stop offset=".45" style="stop-color:var(--vang-nhat);stop-opacity:.35"/>
+              <stop offset="1" style="stop-color:var(--vang-nhat);stop-opacity:0"/>
+            </radialGradient>
+          </defs>
+          <circle r="200" fill="url(#moonHalo)"/>
+          <circle r="112" fill="url(#moonG)"/>
+          <circle cx="-38" cy="-20" r="16" class="f-dao" opacity=".35"/>
+          <circle cx="30" cy="34" r="22" class="f-dao" opacity=".25"/>
+          <circle cx="44" cy="-46" r="9" class="f-dao" opacity=".3"/>
+          <circle cx="-22" cy="56" r="7" class="f-dao" opacity=".3"/>
+        </svg>
+        <svg class="moon-rings2" viewBox="-200 -200 400 400" focusable="false">
+          <circle r="124" class="s-vang" stroke-width="1.2"/>
+          <circle r="132" class="s-vang" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round"/>
+        </svg>
+        <svg class="moon-rings" viewBox="-200 -200 400 400" focusable="false">
+          <circle r="146" class="s-vang" stroke-width="9" stroke-dasharray="1.2 14.09" opacity=".85"/>
+          <circle r="152" class="s-vang" stroke-width="1"/>
+          <circle r="168" class="s-vang" stroke-width="1.4" opacity=".7"/>
+          <circle r="184" class="s-vang" stroke-width="22" stroke-dasharray=".9 47.27" opacity=".55"/>
+          <circle r="190" class="s-vang" stroke-width="18" stroke-dasharray="1.6 147.6" opacity=".9"/>
+          <use href="#spark" class="f-vang" transform="translate(0 -168) scale(.9)"/>
+          <use href="#spark" class="f-vang" transform="translate(168 0) scale(.9)"/>
+          <use href="#spark" class="f-vang" transform="translate(0 168) scale(.9)"/>
+          <use href="#spark" class="f-vang" transform="translate(-168 0) scale(.9)"/>
+        </svg>
+      </div>
+
+      <div class="cloud" style="--top:11%;--w:clamp(150px,20vw,300px);--dur:72s;--dl:-14s;--z:1"><svg viewBox="0 0 220 100" aria-hidden="true" focusable="false"><use href="#cloudF" style="--cloud:var(--oai-huong)"/></svg></div>
+      <div class="cloud" style="--top:30%;--w:clamp(120px,15vw,230px);--dur:56s;--dl:-40s"><svg viewBox="0 0 190 100" aria-hidden="true" focusable="false"><use href="#cloudB" style="--cloud:var(--dua-can)"/></svg></div>
+      <div class="cloud" style="--top:46%;--w:clamp(140px,18vw,270px);--dur:80s;--dl:-60s;--z:1"><svg viewBox="0 0 220 100" aria-hidden="true" focusable="false"><use href="#cloudA" style="--cloud:var(--oai-huong)"/></svg></div>
+      <div class="cloud" style="--top:6%;--w:clamp(100px,12vw,190px);--dur:44s;--dl:-25s"><svg viewBox="0 0 190 100" aria-hidden="true" focusable="false"><use href="#cloudB" style="--cloud:var(--dua-can)"/></svg></div>
+
+      <div class="bank" aria-hidden="true">
+        <svg viewBox="0 0 1440 160" preserveAspectRatio="none" focusable="false">
+          <path class="f-oai" opacity=".55" d="M0 82Q60 42 130 72Q200 32 280 68Q360 28 450 66Q540 32 620 72Q700 38 790 68Q880 30 960 70Q1050 36 1130 68Q1210 32 1300 70Q1380 42 1440 66V160H0Z"/>
+          <path class="f-dua" d="M0 114Q80 80 170 106Q250 72 350 104Q440 74 540 108Q640 78 730 106Q830 72 930 106Q1020 78 1120 108Q1210 76 1300 106Q1380 84 1440 102V160H0Z"/>
+          <path class="s-kem" stroke-width="2" opacity=".35" vector-effect="non-scaling-stroke" d="M190 116q-12 0-13-10q0-8 9-7M610 118q-12 0-13-10q0-8 9-7M1010 118q-12 0-13-10q0-8 9-7M1330 116q-12 0-13-10q0-8 9-7"/>
+        </svg>
+      </div>
+
+      <div class="hero-stage">
+        <p class="badge"><span data-t="hero.badge"></span></p>
+        <div class="hero-covers">
+          <div class="hc hc-l"><div class="hc-card"><div class="cover-frame" id="heroCoverVN"></div></div></div>
+          <div class="hc hc-r"><div class="hc-card"><div class="cover-frame" id="heroCoverKR"></div></div></div>
+        </div>
+        <div class="hero-title">
+          <h1 class="logo" id="h-logo" data-t="logo"></h1>
+          <p class="logo-ko" data-t="logoKo"></p>
+          <p class="ribbon" data-t="hero.tagline"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cành tử đằng lớn nối trời đêm với nền giấy -->
+    <div class="divider" aria-hidden="true">
+      <svg viewBox="0 0 1440 300" preserveAspectRatio="xMidYMid slice" focusable="false">
+        <path class="f-dua" d="M-40 118C180 66 330 166 560 122S900 56 1090 106S1360 150 1480 90V-20H-40Z"/>
+        <g class="L-back"></g>
+        <path class="stem s-than" data-p="twig" data-seed="11" stroke-width="9" stroke-linecap="round" d="M114 103C140 70 186 48 238 42"/>
+        <path class="stem s-than" data-p="twig" data-seed="12" stroke-width="8" stroke-linecap="round" d="M713 94C730 58 770 36 820 30"/>
+        <path class="stem s-than" data-p="twig" data-seed="13" stroke-width="8" stroke-linecap="round" d="M1214 133C1236 100 1276 84 1326 80"/>
+        <path class="stem s-than" data-p="twig" data-seed="14" stroke-width="8" stroke-linecap="round" d="M400 133C430 160 470 172 520 172"/>
+        <path class="stem s-than" data-p="twig" data-seed="15" stroke-width="7" stroke-linecap="round" d="M959 81C990 110 1030 122 1080 124"/>
+        <path class="stem s-than" data-p="trunk" data-seed="10" stroke-width="26" stroke-linecap="round" d="M-40 118C180 66 330 166 560 122S900 56 1090 106S1360 150 1480 90"/>
+        <path class="s-hoaca" stroke-width="4" opacity=".4" stroke-linecap="round" transform="translate(0 -8)" d="M-40 118C180 66 330 166 560 122S900 56 1090 106S1360 150 1480 90"/>
+        <g class="L-front"></g>
+      </svg>
+    </div>
+  </section>
+
+  <div class="paper paper-1" id="paper">
+    <div class="vine vine-l" aria-hidden="true"></div>
+    <div class="vine vine-r" aria-hidden="true"></div>
+
+    <div class="intro wrap">
+      <h2 class="tagline" data-t="hero.tagline"></h2>
+      <p class="lead" data-t="hero.intro"></p>
+    </div>
+  </div>
+
+  <section id="to-thu" class="night dark sec" aria-labelledby="h-to-thu">
+    <svg class="night-stars" id="nightStars" viewBox="0 0 1000 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+      <path class="f-banner" transform="translate(850 300) rotate(-20)" d="M0 -34A34 34 0 1 0 30 16A27 27 0 0 1 0 -34Z"/>
+    </svg>
+    <div class="night-branch bottom" aria-hidden="true">
+      <svg viewBox="0 0 1000 160" preserveAspectRatio="xMidYMid slice" focusable="false">
+        <g class="L-back"></g>
+        <path class="stem s-than" data-p="cross" data-seed="57" stroke-width="9" stroke-linecap="round" d="M-20 60C160 30 320 84 500 58S780 30 920 62S1000 70 1030 64"/>
+        <path class="stem s-than" data-p="crossTwig" data-seed="58" stroke-width="5" stroke-linecap="round" d="M700 44C730 20 770 10 810 10"/>
+        <g class="L-front"></g>
+      </svg>
+    </div>
+    <div class="wrap">
+      <header class="sec-head"><h2 class="sec-title" id="h-to-thu" data-t="toThu.title"></h2><p class="sec-sub" data-t="toThu.sub"></p><span class="rule" aria-hidden="true"></span></header>
+      <p class="lead" data-t="toThu.intro"></p>
+      <ol class="steps" id="stepList"></ol>
+      <div class="cta">
+        <div class="btn-row">
+          <a class="btn btn-main" data-link="form1"><span data-t="hero.button1"></span><i class="spark a" aria-hidden="true"></i><i class="spark b" aria-hidden="true"></i><i class="spark c" aria-hidden="true"></i></a>
+          <a class="btn btn-alt" data-link="form2"><span data-t="hero.button2"></span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="paper paper-2">
+    <div class="vine vine-l" aria-hidden="true"></div>
+    <div class="vine vine-r" aria-hidden="true"></div>
+
+    <section id="cach-doc" class="sec" aria-labelledby="h-cach-doc">
+      <div class="wrap">
+        <header class="sec-head"><h2 class="sec-title" id="h-cach-doc" data-t="cachDoc.title"></h2><p class="sec-sub" data-t="cachDoc.sub"></p><span class="rule" aria-hidden="true"></span></header>
+        <ol class="read-list" id="readList"></ol>
+      </div>
+    </section>
+
+    <!-- Cành vắt ngang 1: đèn lồng Hội An + cửa sổ tròn trong thân cây -->
+    <div class="cross" aria-hidden="true">
+      <svg viewBox="0 0 1000 160" preserveAspectRatio="xMidYMid slice" focusable="false">
+        <g class="L-back"></g>
+        <path class="stem s-than" data-p="cross" data-seed="21" stroke-width="10" stroke-linecap="round" d="M-20 36C140 12 260 62 420 44S700 14 860 42S990 58 1030 46"/>
+        <path class="stem s-than" data-p="crossTwig" data-seed="22" stroke-width="5" stroke-linecap="round" d="M555 30C580 10 620 2 660 4"/>
+        <path class="stem s-than" data-p="crossTwig" data-seed="23" stroke-width="5" stroke-linecap="round" d="M200 38C224 62 256 74 296 76"/>
+        <g class="L-front"></g>
+        <g class="lan" data-x="420" data-k="lanHA" data-s=".62"></g>
+      </svg>
+      <div class="tree-window">
+        <svg viewBox="0 0 160 200" focusable="false">
+          <defs>
+            <clipPath id="holeClip"><circle cx="80" cy="96" r="50"/></clipPath>
+            <linearGradient id="holeSky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" style="stop-color:var(--dua-can)"/>
+              <stop offset=".6" style="stop-color:var(--oai-huong)"/>
+              <stop offset="1" style="stop-color:var(--dao)"/>
+            </linearGradient>
+          </defs>
+          <path class="f-than" d="M34 0C30 40 12 66 14 100C16 136 30 166 22 200H138C130 166 144 136 146 100C148 66 130 40 126 0Z"/>
+          <path class="s-hoaca" stroke-width="2" opacity=".35" stroke-linecap="round" d="M40 10C36 40 26 60 26 84M120 16C124 44 134 62 134 86M30 130C34 150 40 168 36 192M128 128C126 152 120 170 124 194"/>
+          <circle cx="80" cy="96" r="56" class="s-hoaca" stroke-width="3" opacity=".5"/>
+          <g clip-path="url(#holeClip)">
+            <rect x="20" y="40" width="120" height="120" fill="url(#holeSky)"/>
+            <circle cx="106" cy="70" r="9" class="f-banner"/>
+            <use href="#spark" class="f-vang" transform="translate(56 66) scale(.35)"/>
+            <use href="#spark" class="f-vang" transform="translate(72 56) scale(.25)"/>
+            <use href="#spark" class="f-vang" transform="translate(120 92) scale(.22)"/>
+            <path class="f-ngoc" d="M20 128Q80 114 140 128V160H20Z"/>
+            <path class="f-bac" opacity=".6" d="M20 136Q60 128 90 134Q120 140 140 132V160H20Z"/>
+            <rect x="58" y="108" width="44" height="28" rx="5" class="f-oai"/>
+            <path class="s-dua" stroke-width="1.6" d="M58 117H102M58 126H102M70 108V117M88 108V117M64 117V126M80 117V126M96 117V126M70 126V136M88 126V136"/>
+            <ellipse cx="80" cy="108" rx="24" ry="6" class="f-dua"/>
+            <ellipse cx="80" cy="108" rx="18" ry="3.6" class="f-troi"/>
+            <g transform="translate(80 92) rotate(-25)">
+              <path class="f-cam" d="M-11 0C-11 -7 2 -9 9 -3C12 -1 12 1 9 3C2 9 -11 7 -11 0Z"/>
+              <path class="f-camdat" d="M-10 0L-18 -6L-16 0L-18 6Z"/>
+              <path class="f-camdat" d="M-2 -6L2 -10L4 -5Z"/>
+              <circle cx="5" cy="-1.5" r="2.2" class="f-kem"/><circle cx="5.6" cy="-1.5" r="1.1" class="f-dem"/>
+              <path class="s-camdat" stroke-width="1" d="M-1 -3Q1 0 -1 3"/>
+            </g>
+            <circle cx="64" cy="101" r="1.8" class="f-troi"/><circle cx="97" cy="100" r="1.5" class="f-troi"/><circle cx="92" cy="104" r="1.2" class="f-troi"/>
+          </g>
+          <circle cx="80" cy="96" r="50" class="s-vang" stroke-width="2"/>
+          <circle cx="80" cy="96" r="47" class="s-dem" stroke-width="5" opacity=".25"/>
+          <use href="#leafc" transform="translate(44 6) rotate(-150) scale(.55)"/>
+          <use href="#leafc" transform="translate(118 8) rotate(-30) scale(.5)"/>
+          <use href="#bloom" transform="translate(128 160) scale(1.2)"/>
+        </svg>
+      </div>
+    </div>
+
+    <section id="lat-sach" class="sec" aria-labelledby="h-lat-sach">
+      <div class="wrap">
+        <header class="sec-head"><h2 class="sec-title" id="h-lat-sach" data-t="latSach.title"></h2><p class="sec-sub" data-t="latSach.sub"></p><span class="rule" aria-hidden="true"></span></header>
+        <div class="flip-stage">
+          <div class="flip-ring" aria-hidden="true"></div>
+          <button class="book" id="book" type="button" aria-pressed="false">
+            <span class="book-inner"><span class="face front" id="bookFront"></span><span class="face back" id="bookBack"></span></span>
+          </button>
+          <svg class="ring-svg" viewBox="-110 -110 220 220" aria-hidden="true" focusable="false">
+            <circle r="88" class="s-vang" stroke-width=".8" stroke-dasharray="2 4"/>
+            <g class="L-back"></g>
+            <path class="stem s-than" data-p="ring" data-seed="31" stroke-width="5" stroke-linecap="round" d="M0 -94A94 94 0 1 1 0 94A94 94 0 1 1 0 -94"/>
+            <path class="s-hoaca" stroke-width="1.4" opacity=".5" d="M0 -97A97 97 0 1 1 0 97A97 97 0 1 1 0 -97"/>
+            <g class="L-front"></g>
+          </svg>
+        </div>
+        <p class="flip-cap" id="flipCap" aria-live="polite"></p>
+        <div class="center"><button class="btn btn-alt" id="flipBtn" type="button"><span data-t="latSach.button"></span></button></div>
+      </div>
+    </section>
+
+    <section id="tranh-mau" class="sec" aria-labelledby="h-tranh-mau" hidden>
+      <div class="wrap">
+        <header class="sec-head"><h2 class="sec-title" id="h-tranh-mau" data-t="tranhMau.title"></h2><p class="sec-sub" data-t="tranhMau.sub"></p><span class="rule" aria-hidden="true"></span></header>
+        <div class="strip" id="strip" tabindex="0"></div>
+        <div class="gal-ctrl">
+          <button class="gal-nav" id="galPrev" type="button" aria-label="Trước"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="s-timman" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M15 5L8 12L15 19"/></svg></button>
+          <button class="gal-nav" id="galNext" type="button" aria-label="Sau"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="s-timman" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M9 5L16 12L9 19"/></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cành vắt ngang 2: đèn lồng Hàn Quốc -->
+    <div class="cross" aria-hidden="true">
+      <svg viewBox="0 0 1000 160" preserveAspectRatio="xMidYMid slice" focusable="false">
+        <g class="L-back"></g>
+        <path class="stem s-than" data-p="cross" data-seed="41" stroke-width="10" stroke-linecap="round" d="M-20 52C160 26 300 72 470 46S760 18 900 48S1000 62 1030 54"/>
+        <path class="stem s-than" data-p="crossTwig" data-seed="42" stroke-width="5" stroke-linecap="round" d="M737 27C760 8 800 0 840 2"/>
+        <path class="stem s-than" data-p="crossTwig" data-seed="43" stroke-width="5" stroke-linecap="round" d="M133 44C160 70 196 82 236 84"/>
+        <g class="L-front"></g>
+        <g class="lan" data-x="610" data-k="lanKR" data-s=".6"></g>
+      </svg>
+    </div>
+
+    <section id="danh-cho-ai" class="sec" aria-labelledby="h-danh-cho-ai">
+      <div class="wrap">
+        <header class="sec-head"><h2 class="sec-title" id="h-danh-cho-ai" data-t="danhChoAi.title"></h2><p class="sec-sub" data-t="danhChoAi.sub"></p><span class="rule" aria-hidden="true"></span></header>
+        <div class="cards" id="cardList"></div>
+      </div>
+    </section>
+  </div>
+
+</main>
+
+
+<div class="fall" id="fall" aria-hidden="true"></div>
+
+<div class="lightbox dark" id="lightbox" role="dialog" aria-modal="true" aria-label="Xem tranh lớn" hidden>
+  <div class="lb-backdrop" data-close></div>
+  <figure class="lb-fig"><img id="lbImg" alt="" loading="lazy"><figcaption id="lbCap"></figcaption></figure>
+  <button class="lb-close" id="lbClose" type="button" data-close aria-label="Đóng"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="s-kem" stroke-width="2.6" stroke-linecap="round" d="M6 6L18 18M18 6L6 18"/></svg></button>
+</div>
+
+<script>
+/* Phần dưới đây là mã chạy trang. Không cần sửa. */
+(function () {
+  'use strict';
+  var root = document.documentElement;
+  var $ = function (s, c) { return (c || document).querySelector(s); };
+  var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
+  var NS = 'http://www.w3.org/2000/svg';
+  var mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+
+  /* ---------- Đọc khối SITE ---------- */
+  var S = null;
+  try { if (typeof SITE === 'object' && SITE) S = SITE; } catch (e) { S = null; }
+  var errBox = $('#siteError');
+  function showError() {
+    if (!errBox || !errBox.hidden) return;
+    errBox.textContent = 'Có lỗi trong khối SITE, kiểm tra lại dấu phẩy và dấu ngoặc kép.';
+    errBox.hidden = false;
+  }
+  if (!S) showError();
+  var T = (S && S.text) || {};
+  var IM = (S && S.images) || {};
+  var LK = (S && S.links) || {};
+  function part(fn) { try { fn(); } catch (e) { if (window.console) console.error(e); showError(); } }
+  function deco(fn) { try { fn(); } catch (e) { if (window.console) console.error(e); } }
+  function arr(v) { return Array.isArray(v) ? v : []; }
+  function tx(path) { return path.split('.').reduce(function (o, k) { return o == null ? undefined : o[k]; }, T); }
+  function str(v) { return (typeof v === 'string') ? v.trim() : ''; }
+  /* Link chia sẻ Google Drive được đổi sang link ảnh hiển thị được */
+  function imgUrl(v) {
+    var s = str(v), m = s.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:[^#]*&)?id=|thumbnail\?(?:[^#]*&)?id=)([\w-]{10,})/);
+    return m ? 'https://lh3.googleusercontent.com/d/' + m[1] : s;
+  }
+  /* Danh sách link thử lần lượt: ảnh Drive có thêm một kiểu link dự phòng */
+  function imgList(v) {
+    var u = imgUrl(v);
+    if (!u) return [];
+    var m = u.match(/^https:\/\/lh3\.googleusercontent\.com\/d\/([\w-]{10,})/);
+    return m ? [u, 'https://drive.google.com/thumbnail?id=' + m[1] + '&sz=w1200'] : [u];
+  }
+
+  /* Chèn chữ an toàn; chữ Hàn tự bọc class="ko"; "\n" là xuống dòng */
+  var HANGUL = /([ᄀ-ᇿ㄰-㆏ꥠ-꥿가-힯ힰ-퟿]+(?:[  ]+[ᄀ-ᇿ㄰-㆏가-힯]+)*)/;
+  function setText(el, val) {
+    if (!el) return;
+    el.textContent = '';
+    if (val == null) return;
+    var s = String(val);
+    if (s.indexOf('\n') > -1) el.classList.add('pl');
+    s.split(HANGUL).forEach(function (p, i) {
+      if (!p) return;
+      if (i % 2 === 1) {
+        var k = document.createElement('span');
+        k.className = 'ko'; k.lang = 'ko'; k.textContent = p;
+        el.appendChild(k);
+      } else {
+        el.appendChild(document.createTextNode(p));
+      }
+    });
+  }
+  function mk(tag, cls, parent) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  function svgEl(tag, attrs, parent) {
+    var e = document.createElementNS(NS, tag);
+    for (var k in attrs) if (Object.prototype.hasOwnProperty.call(attrs, k)) e.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  function rng(seed) {
+    var s = Math.abs(Math.floor(seed)) % 2147483647; if (s <= 0) s += 2147483646;
+    return function () { s = s * 16807 % 2147483647; return (s - 1) / 2147483646; };
+  }
+  function f1(n) { return (Math.round(n * 10) / 10).toString(); }
+
+  /* ---------- Hình vẽ dùng chung: chùm hoa tử đằng ---------- */
+  deco(function () {
+    var defs = $('#defs');
+    function wis(id, pal, seed) {
+      var r = rng(seed);
+      var g = svgEl('g', { id: id }, defs);
+      svgEl('path', { d: 'M0 0Q4 34 0 64Q-3 86 1 104', 'class': 's-ngocd', 'stroke-width': '1.3', 'stroke-linecap': 'round' }, g);
+      var rows = 15;
+      for (var k = 0; k < rows; k++) {
+        var t = k / (rows - 1), y = 5 + k * 6.6, hw = (1 - t) * 14 + 2;
+        var n = t < 0.7 ? 3 : (t < 0.9 ? 2 : 1), rr = 5.4 - t * 2.7;
+        for (var j = 0; j < n; j++) {
+          var x = (n === 1 ? 0 : (-hw + j * (2 * hw / (n - 1)))) + (r() * 3 - 1.5) + Math.sin(k * 1.3) * 1.6;
+          var ci = Math.min(pal.length - 1, Math.floor(t * pal.length + r() * 1.1));
+          svgEl('ellipse', { cx: f1(x), cy: f1(y + r() * 2), rx: f1(rr), ry: f1(rr * 0.82), 'class': pal[ci] }, g);
+          if (t < 0.55 && r() < 0.35) svgEl('circle', { cx: f1(x - rr * 0.3), cy: f1(y - rr * 0.3), r: f1(rr * 0.3), 'class': 'f-kem', opacity: '.55' }, g);
+        }
+      }
+    }
+    wis('wis1', ['f-dua', 'f-oai', 'f-oai', 'f-hong'], 101);
+    wis('wis2', ['f-hoaca', 'f-oai', 'f-hong', 'f-hong'], 202);
+  });
+
+  /* Mọc lá, hoa dọc theo một cành */
+  function useAt(id, x, y, rot, s, parent, cls) {
+    var u = svgEl('use', { href: id, transform: 'translate(' + f1(x) + ' ' + f1(y) + ') rotate(' + f1(rot) + ') scale(' + (Math.round(s * 1000) / 1000) + ')' }, parent);
+    if (cls) u.setAttribute('class', cls);
+    return u;
+  }
+  function grow(path, back, front, o, seed) {
+    var r = rng(seed), L = path.getTotalLength(), i = 0;
+    for (var d = (o.start || 6); d < L - 4; d += o.step * (0.7 + r() * 0.6), i++) {
+      var p = path.getPointAtLength(d), q = path.getPointAtLength(Math.min(L, d + 1.5));
+      var a = Math.atan2(q.y - p.y, q.x - p.x) * 57.29578;
+      var side = i % 2 ? 1 : -1;
+      var rl = r(), rs = r(), rb = r();
+      if (o.leaf) useAt('#leafc', p.x, p.y, a + side * (38 + rs * 38), o.leaf * (0.7 + r() * 0.6), rl < 0.45 ? back : front);
+      var rc = r(), rk = r();
+      if (o.cluster && rc < o.clusterP && (!o.clusterIf || o.clusterIf(p))) useAt(rk < 0.55 ? '#wis1' : '#wis2', p.x, p.y + 1, r() * 14 - 7, o.cluster * (0.75 + r() * 0.5), front);
+      if (o.bloom && rb < o.bloom) useAt('#bloom', p.x + (r() * 10 - 5), p.y + (r() * 10 - 5), r() * 90, (o.bloomS || 1) * (0.7 + r() * 0.6), front);
+      if (o.curl && r() < o.curl) useAt('#curl', p.x, p.y, a + side * 60, (o.leaf || 0.5) * 1.2, back);
+    }
+  }
+  var PRESET = {
+    trunk: { step: 30, leaf: 0.95, cluster: 1, clusterP: 0.4, bloom: 0.1, bloomS: 1.4, curl: 0.1 },
+    twig: { step: 20, leaf: 0.7, cluster: 0.72, clusterP: 0.32, bloom: 0.12, bloomS: 1.2 },
+    cross: { step: 24, leaf: 0.62, cluster: 0.6, clusterP: 0.3, bloom: 0.12, bloomS: 1.1, curl: 0.1 },
+    crossTwig: { step: 16, leaf: 0.5, cluster: 0.5, clusterP: 0.28, bloom: 0.1 },
+    ring: { step: 9, leaf: 0.3, cluster: 0.27, clusterP: 0.55, clusterIf: function (p) { return p.y < -62; }, bloom: 0.16, bloomS: 0.55 }
+  };
+  function growStatic(svg) {
+    var back = svg.querySelector('.L-back'), front = svg.querySelector('.L-front');
+    if (!back || !front) return;
+    $$('.stem', svg).forEach(function (p) {
+      var o = PRESET[p.getAttribute('data-p')] || PRESET.cross;
+      grow(p, back, front, o, +p.getAttribute('data-seed') || 9);
+    });
+    var main = svg.querySelector('.stem');
+    $$('.lan', svg).forEach(function (g, idx) {
+      var tx0 = +g.getAttribute('data-x'), L = main.getTotalLength(), best = null, bd = 1e9;
+      for (var i = 0; i <= 240; i++) {
+        var pt = main.getPointAtLength(L * i / 240), dd = Math.abs(pt.x - tx0);
+        if (dd < bd) { bd = dd; best = pt; }
+      }
+      g.setAttribute('transform', 'translate(' + f1(best.x) + ' ' + f1(best.y + 2) + ')');
+      var sw = svgEl('g', { 'class': 'swing', style: 'animation-delay:-' + (idx * 1.7 + 0.8) + 's' }, g);
+      svgEl('use', { href: '#' + g.getAttribute('data-k'), transform: 'scale(' + (+g.getAttribute('data-s') || 0.6) + ')' }, sw);
+    });
+  }
+
+  /* Cành uốn dọc hai mép, vẽ theo kích thước thật */
+  function buildVine(host, seed) {
+    var w = host.clientWidth, h = host.clientHeight;
+    if (!w || !h) return;
+    var key = w + '|' + Math.round(h / 60);
+    if (host._key === key) return;
+    host._key = key;
+    host.textContent = '';
+    var svg = svgEl('svg', { width: w, height: h, viewBox: '0 0 ' + w + ' ' + h, focusable: 'false' }, host);
+    var r = rng(seed), wide = w >= 70;
+    function vinePath(ampK, phase) {
+      var amp = w * ampK, x = w * 0.5, y = -20, k = phase, d = 'M' + f1(x) + ' ' + y;
+      while (y < h + 20) {
+        var ny = y + 200 + r() * 140, nx = w * 0.5 + (k % 2 ? amp : -amp) * (0.55 + r() * 0.45), my = (ny - y) / 2;
+        d += ' C' + f1(x) + ' ' + f1(y + my) + ' ' + f1(nx) + ' ' + f1(ny - my) + ' ' + f1(nx) + ' ' + f1(ny);
+        x = nx; y = ny; k++;
+      }
+      return d;
+    }
+    var back = svgEl('g', {}, svg);
+    var sw = Math.max(2, Math.min(7, w * 0.05));
+    var p1 = svgEl('path', { d: vinePath(0.26, 0), 'class': 's-than', 'stroke-width': f1(sw), 'stroke-linecap': 'round' }, svg);
+    var p2 = wide ? svgEl('path', { d: vinePath(0.2, 1), 'class': 's-than', 'stroke-width': f1(sw * 0.45), 'stroke-linecap': 'round', opacity: '.85' }, svg) : null;
+    var front = svgEl('g', {}, svg);
+    grow(p1, back, front, { step: wide ? 26 : 30, leaf: wide ? Math.min(0.85, w / 170) : 0.22, cluster: wide ? Math.min(0.75, w / 190) : 0, clusterP: 0.16, bloom: 0.12, bloomS: wide ? 0.9 : 0.5, curl: wide ? 0.12 : 0 }, seed + 3);
+    if (p2) grow(p2, back, front, { step: 40, leaf: Math.min(0.55, w / 260), bloom: 0.1, bloomS: 0.7, curl: 0.15 }, seed + 7);
+  }
+
+  /* ---------- Sao ---------- */
+  function starField(svg, W, H, nDots, nSpark, seed) {
+    var r = rng(seed), g = svgEl('g', {}, svg);
+    for (var i = 0; i < nDots; i++) {
+      svgEl('circle', { cx: f1(r() * W), cy: f1(r() * H), r: f1(0.6 + r() * 1.3), 'class': 'f-kem', opacity: (0.3 + r() * 0.6).toFixed(2) }, g);
+    }
+    for (var j = 0; j < nSpark; j++) {
+      var u = useAt('#spark', r() * W, r() * H, r() * 20, 0.35 + r() * 0.75, g, 'f-vang tw');
+      u.setAttribute('style', '--d:' + (2.6 + r() * 3.6).toFixed(1) + 's;--dl:-' + (r() * 5).toFixed(1) + 's');
+    }
+  }
+
+  /* ---------- Bìa vẽ sẵn (khi ảnh bìa không tải được) ---------- */
+  function coverSVG(kind) {
+    var vn = kind === 'vn';
+    return '<svg viewBox="0 0 200 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="' + (vn ? 'Bìa sách Tấm Cám' : 'Bìa sách Kongjwi Patjwi') + '">' +
+      '<rect width="200" height="300" class="f-troi"/>' +
+      '<circle cx="' + (vn ? 154 : 46) + '" cy="132" r="24" class="f-banner"/>' +
+      '<g class="f-kem"><ellipse cx="52" cy="140" rx="26" ry="8"/><ellipse cx="150" cy="160" rx="22" ry="7"/></g>' +
+      '<path class="f-bac" d="M0 226C40 204 80 212 110 224C140 236 170 220 200 212V300H0Z"/>' +
+      '<path class="f-ngoc" d="M0 256C50 236 90 252 130 258C160 262 180 250 200 244V300H0Z"/>' +
+      '<use href="#' + (vn ? 'shoeVN' : 'shoeKR') + '" transform="translate(100 200) scale(2.2) translate(-33 -38)"/>' +
+      '<use href="#bloom" transform="translate(28 252) scale(1.5)"/><use href="#bloom" transform="translate(174 264) scale(1.2)"/><use href="#bloom" transform="translate(98 282) scale(1.3)"/>' +
+      '<path class="f-banner" d="M12 42H188L177 68L188 94H12L23 68Z"/>' +
+      '<path class="s-vang" stroke-width="1.4" opacity=".85" d="M28 48H172M28 88H172"/>' +
+      '<text x="100" y="' + (vn ? 80 : 79) + '" text-anchor="middle" style="font-family:' + (vn ? '\'Baloo 2\',sans-serif;font-weight:800;font-size:33px;fill:var(--cam-dat)' : '\'Jua\',sans-serif;font-size:31px;fill:var(--tim-man)') + '">' + (vn ? 'Tấm Cám' : '콩쥐팥쥐') + '</text>' +
+      '<use href="#spark" class="f-vang" transform="translate(34 116) scale(.6)"/><use href="#spark" class="f-vang" transform="translate(170 112) scale(.45)"/><use href="#spark" class="f-vang" transform="translate(120 128) scale(.35)"/>' +
+      '<rect x="6" y="6" width="188" height="288" rx="8" class="s-vang" stroke-width="1.5"/>' +
+      '</svg>';
+  }
+  function fillCover(host, src, kind, alt, eager) {
+    if (!host) return;
+    host.textContent = '';
+    var fallback = function () { host.innerHTML = coverSVG(kind); };
+    var list = imgList(src), n = 0;
+    if (!list.length) { fallback(); return; }
+    var img = new Image();
+    img.alt = alt;
+    img.decoding = 'async';
+    img.referrerPolicy = 'no-referrer';
+    if (!eager) img.loading = 'lazy';
+    img.onerror = function () { n++; if (n < list.length) img.src = list[n]; else fallback(); };
+    img.src = list[0];
+    host.appendChild(img);
+  }
+
+  /* ---------- Biểu tượng nhỏ ---------- */
+  var ICON_READ = [
+    '<svg viewBox="0 0 64 64" aria-hidden="true"><use href="#shoeVN"/></svg>',
+    '<svg viewBox="0 0 64 64" aria-hidden="true"><use href="#shoeKR"/></svg>',
+    '<svg viewBox="0 0 64 64" aria-hidden="true"><use href="#shoeVN" transform="translate(-2 12) scale(.6)"/><use href="#shoeKR" transform="translate(66 12) scale(-.6 .6)"/><use href="#spark" class="f-vang" transform="translate(32 16) scale(.65)"/></svg>'
+  ];
+  var ICON_CARD = [
+    '<svg viewBox="0 0 80 80" aria-hidden="true"><rect x="18" y="14" width="38" height="50" rx="5" class="f-timman"/><rect x="22" y="14" width="34" height="50" rx="4" class="f-banner"/><path class="s-oai" stroke-width="1.6" d="M28 26H50M28 34H50M28 42H50M28 50H44"/><g class="s-than" stroke-width="1.8"><circle cx="22" cy="20" r="2.6"/><circle cx="22" cy="30" r="2.6"/><circle cx="22" cy="40" r="2.6"/><circle cx="22" cy="50" r="2.6"/><circle cx="22" cy="58" r="2.6"/></g><use href="#bloom" transform="translate(47 55) scale(.85)"/><g transform="translate(60 44) rotate(35)"><rect x="-4" y="-26" width="8" height="30" class="f-cam"/><rect x="-4" y="-31" width="8" height="5" rx="1.5" class="f-hong"/><rect x="-4" y="-26" width="8" height="3" class="f-vang"/><path class="f-vnhat" d="M-4 4L4 4L0 13Z"/><path class="f-than" d="M-1.5 10L1.5 10L0 13Z"/></g></svg>',
+    '<svg viewBox="0 0 80 80" aria-hidden="true"><rect x="16" y="36" width="48" height="30" rx="4" class="f-hoaca"/><rect x="13" y="28" width="54" height="11" rx="3" class="f-oai"/><rect x="36" y="28" width="8" height="38" class="f-hong"/><path class="f-hong" d="M40 28C30 12 16 18 26 27C30 30 36 29 40 28Z"/><path class="f-hong" d="M40 28C50 12 64 18 54 27C50 30 44 29 40 28Z"/><circle cx="40" cy="28" r="4" class="f-vang"/><use href="#spark" class="f-vang" transform="translate(15 18) scale(.5)"/><use href="#spark" class="f-vang" transform="translate(67 48) scale(.4)"/></svg>',
+    '<svg viewBox="0 0 80 80" aria-hidden="true"><path class="f-hong" d="M40 19C36 15 33 11 36 9C38 8 40 9.5 40 11C40 9.5 42 8 44 9C47 11 44 15 40 19Z"/><path class="f-kem k-timman" stroke-width="1.6" d="M40 27C32 21 20 21 12 24V53C20 50 32 50 40 56Z"/><path class="f-kem k-timman" stroke-width="1.6" d="M40 27C48 21 60 21 68 24V53C60 50 48 50 40 56Z"/><path class="s-oai" stroke-width="1.4" d="M18 31C24 29 30 29 35 32M18 38C24 36 30 36 35 39M18 45C24 43 30 43 35 46M45 32C50 29 56 29 62 31M45 39C50 36 56 36 62 38M45 46C50 43 56 43 62 45"/><path class="f-dao k-than" stroke-width="1.2" d="M6 68C4 60 6 52 12 48L21 45C24 44 26 47 24 49L19 52C23 53 23 57 19 58C21 61 19 65 15 65Z"/><path class="f-dao k-than" stroke-width="1.2" d="M70 64C72 59 71 54 67 52L61 51C59 51 58 53 59.5 54L62 56C60 57 60 60 62 60C61 62 63 64 66 64Z"/></svg>'
+  ];
+
+  /* ---------- Trang trí (chạy kể cả khi SITE lỗi) ---------- */
+  deco(function () { starField($('#sky'), 1440, 900, 80, 16, 7); });
+  deco(function () { starField($('#nightStars'), 1000, 900, 60, 12, 17); });
+  deco(function () { $$('.divider svg, .cross > svg, .night-branch svg, .ring-svg').forEach(growStatic); });
+
+  /* ---------- Chữ ---------- */
+  part(function () { $$('[data-t]').forEach(function (el) { setText(el, tx(el.getAttribute('data-t'))); }); });
+
+  /* ---------- Menu ---------- */
+  var IDS = ['trang-dau', 'to-thu', 'cach-doc', 'lat-sach', 'tranh-mau', 'danh-cho-ai'];
+  var nav = $('#topnav'), navList = $('#navList'), navToggle = $('#navToggle');
+  part(function () {
+    var menu = arr(T.menu);
+    IDS.forEach(function (id, i) {
+      var li = mk('li', '', navList);
+      li.setAttribute('data-for', id);
+      var a = mk('a', '', li);
+      a.href = '#' + id;
+      setText(a, menu[i] != null ? menu[i] : '');
+      if (!str(menu[i])) li.hidden = true;
+    });
+  });
+  function closeNav() { nav.classList.remove('open'); navToggle.setAttribute('aria-expanded', 'false'); }
+  navToggle.addEventListener('click', function () {
+    var open = !nav.classList.contains('open');
+    nav.classList.toggle('open', open);
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  navList.addEventListener('click', function (e) { if (e.target.closest('a')) closeNav(); });
+  document.addEventListener('click', function (e) { if (nav.classList.contains('open') && !nav.contains(e.target)) closeNav(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && nav.classList.contains('open')) { closeNav(); navToggle.focus(); } });
+
+  /* ---------- Nút mở form ---------- */
+  part(function () {
+    $$('.cta').forEach(function (group) {
+      $$('[data-link]', group).forEach(function (a) {
+        var url = str(LK[a.getAttribute('data-link')]);
+        if (url) {
+          a.href = url; a.target = '_blank'; a.rel = 'noopener';
+          a.removeAttribute('aria-disabled'); a.classList.remove('is-off');
+        } else {
+          a.removeAttribute('href'); a.setAttribute('aria-disabled', 'true'); a.classList.add('is-off');
+        }
+      });
+    });
+  });
+
+  /* ---------- Ảnh đầu trang, bìa, og:image ---------- */
+  part(function () {
+    fillCover($('#heroCoverVN'), IM.coverVN, 'vn', 'Bìa sách Tấm Cám', true);
+    fillCover($('#heroCoverKR'), IM.coverKR, 'kr', 'Bìa sách Kongjwi Patjwi (콩쥐팥쥐)', true);
+    fillCover($('#bookFront'), IM.coverVN, 'vn', 'Bìa trước của sách: Tấm Cám', false);
+    fillCover($('#bookBack'), IM.coverKR, 'kr', 'Bìa sau của sách: Kongjwi Patjwi (콩쥐팥쥐)', false);
+    var art = imgUrl(IM.heroArt), hero = $('#hero');
+    if (art) {
+      var img = new Image();
+      img.className = 'hero-img';
+      img.alt = 'Tranh nền đầu trang SONG SẮC';
+      img.decoding = 'async';
+      img.onload = function () { hero.classList.add('has-art'); };
+      img.onerror = function () { img.remove(); };
+      img.src = art;
+      $('#heroArt').appendChild(img);
+    }
+    var og = $('meta[property="og:image"]');
+    if (og && imgUrl(IM.coverVN)) og.setAttribute('content', imgUrl(IM.coverVN));
+  });
+
+  /* ---------- Lật sách ---------- */
+  part(function () {
+    var book = $('#book'), cap = $('#flipCap'), flipped = false;
+    book.setAttribute('aria-label', str(tx('latSach.button')) || 'Lật sách');
+    function upd() {
+      book.classList.toggle('flipped', flipped);
+      book.setAttribute('aria-pressed', flipped ? 'true' : 'false');
+      setText(cap, tx(flipped ? 'latSach.captionBack' : 'latSach.captionFront'));
+    }
+    function flip() { flipped = !flipped; upd(); }
+    book.addEventListener('click', flip);
+    $('#flipBtn').addEventListener('click', flip);
+    upd();
+  });
+
+  /* ---------- Tranh tô màu + hộp xem lớn ---------- */
+  part(function () {
+    var pages = arr(IM.coloringPages).filter(function (p) { return p && str(p.src); });
+    var sec = $('#tranh-mau'), li = $('[data-for="tranh-mau"]');
+    if (!pages.length) { sec.hidden = true; if (li) li.hidden = true; return; }
+    sec.hidden = false;
+    if (li && li.textContent) li.hidden = false;
+    var strip = $('#strip');
+    strip.setAttribute('aria-label', str(tx('tranhMau.title')) || 'Tranh tô màu');
+    pages.forEach(function (p, i) {
+      var fig = mk('figure', 'cp', strip);
+      var btn = mk('button', 'cp-btn', fig);
+      btn.type = 'button';
+      var img = mk('img', '', btn);
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      img.alt = 'Trang tô màu' + (str(p.caption) ? ': ' + str(p.caption) : ' số ' + (i + 1));
+      img.onerror = function () { btn.classList.add('broken'); };
+      img.src = imgUrl(p.src);
+      if (str(p.caption)) setText(mk('figcaption', '', fig), p.caption);
+      btn.addEventListener('click', function () { openLB(i); });
+    });
+    function stepW() { var c = strip.querySelector('.cp'); return (c ? c.offsetWidth : 260) + 24; }
+    function beh() { return mq.matches ? 'auto' : 'smooth'; }
+    $('#galPrev').addEventListener('click', function () { strip.scrollBy({ left: -stepW(), behavior: beh() }); });
+    $('#galNext').addEventListener('click', function () { strip.scrollBy({ left: stepW(), behavior: beh() }); });
+
+    var lb = $('#lightbox'), lbImg = $('#lbImg'), lbCap = $('#lbCap'), lbClose = $('#lbClose'), idx = 0, last = null;
+    function openLB(i) {
+      idx = (i + pages.length) % pages.length;
+      var p = pages[idx];
+      if (lb.hidden) last = document.activeElement;
+      lbImg.src = imgUrl(p.src);
+      lbImg.alt = 'Trang tô màu' + (str(p.caption) ? ': ' + str(p.caption) : ' số ' + (idx + 1)) + ' (xem lớn)';
+      setText(lbCap, p.caption || '');
+      lb.hidden = false;
+      root.classList.add('lb-open');
+      lbClose.focus();
+    }
+    function closeLB() {
+      lb.hidden = true;
+      root.classList.remove('lb-open');
+      if (last && last.focus) last.focus();
+    }
+    lb.addEventListener('click', function (e) { if (e.target.closest('[data-close]')) closeLB(); });
+    document.addEventListener('keydown', function (e) {
+      if (lb.hidden) return;
+      if (e.key === 'Escape') closeLB();
+      else if (e.key === 'ArrowRight') openLB(idx + 1);
+      else if (e.key === 'ArrowLeft') openLB(idx - 1);
+      else if (e.key === 'Tab') { e.preventDefault(); lbClose.focus(); }
+    });
+  });
+
+  /* ---------- Cách đọc ---------- */
+  part(function () {
+    var list = $('#readList');
+    arr(tx('cachDoc.items')).forEach(function (it, i) {
+      var li = mk('li', 'read-item', list);
+      mk('div', 'read-icon', li).innerHTML = ICON_READ[i % ICON_READ.length];
+      var box = mk('div', '', li);
+      setText(mk('h3', 'item-head', box), it && it.head);
+      setText(mk('p', 'item-body', box), it && it.body);
+    });
+  });
+
+  /* ---------- Dành cho ai ---------- */
+  part(function () {
+    var list = $('#cardList');
+    arr(tx('danhChoAi.cards')).forEach(function (it, i) {
+      var c = mk('article', 'card', list);
+      mk('div', 'card-ill', c).innerHTML = ICON_CARD[i % ICON_CARD.length];
+      setText(mk('h3', '', c), it && it.head);
+      setText(mk('p', '', c), it && it.body);
+    });
+  });
+
+  /* ---------- Tô thử ---------- */
+  part(function () {
+    var list = $('#stepList');
+    arr(tx('toThu.steps')).forEach(function (it, i) {
+      var li = mk('li', 'step', list);
+      mk('span', 'step-num', li).textContent = String(i + 1);
+      var box = mk('div', '', li);
+      setText(mk('h3', '', box), it && it.head);
+      setText(mk('p', '', box), it && it.body);
+    });
+  });
+
+  /* ---------- Cành cây vẽ theo kích thước thật ---------- */
+  deco(function () {
+    var hosts = [];
+    $$('.vine').forEach(function (el, i) {
+      hosts.push({ el: el, fn: function (h) { buildVine(h, 61 + i * 12); } });
+    });
+    var queued = false;
+    function run() { queued = false; hosts.forEach(function (h) { if (h.el) deco(function () { h.fn(h.el); }); }); }
+    function queue() { if (!queued) { queued = true; requestAnimationFrame(run); } }
+    if ('ResizeObserver' in window) {
+      var ro = new ResizeObserver(queue);
+      hosts.forEach(function (h) { if (h.el) ro.observe(h.el); });
+    } else {
+      window.addEventListener('resize', queue);
+    }
+    queue();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(queue);
+  });
+
+  /* ---------- Cánh hoa và lá rơi ---------- */
+  deco(function () {
+    var fall = $('#fall'), kinds = ['#petalW', '#petalH', '#leafS', '#petalW', '#petalH'];
+    var n = window.innerWidth < 760 ? 12 : 16, R = Math.random;
+    for (var i = 0; i < n; i++) {
+      var d = document.createElement('div');
+      d.className = 'fp';
+      d.style.cssText = '--x:' + (R() * 96).toFixed(1) + '%;--s:' + (11 + R() * 11).toFixed(0) + 'px;--d:' + (15 + R() * 14).toFixed(1) + 's;--dl:-' + (R() * 30).toFixed(1) + 's;--sd:' + (2.6 + R() * 3).toFixed(1) + 's;--sdl:-' + (R() * 4).toFixed(1) + 's;--a:' + (14 + R() * 26).toFixed(0) + 'px;--y0:' + (10 + R() * 78).toFixed(0) + 'vh';
+      d.innerHTML = '<i><svg viewBox="-10 -10 20 20" focusable="false"><use href="' + kinds[i % kinds.length] + '"/></svg></i>';
+      fall.appendChild(d);
+    }
+  });
+
+  /* ---------- Menu dính, mục đang xem ---------- */
+  deco(function () {
+    var hero = $('#hero');
+    if (!('IntersectionObserver' in window)) { nav.classList.add('solid'); return; }
+    new IntersectionObserver(function (en) {
+      nav.classList.toggle('solid', !en[0].isIntersecting);
+    }, { rootMargin: '-64px 0px 0px 0px' }).observe(hero);
+    new IntersectionObserver(function (en) {
+      hero.classList.toggle('off', !en[0].isIntersecting);
+    }).observe(hero);
+    var links = {};
+    $$('a', navList).forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+    var io = new IntersectionObserver(function (en) {
+      en.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        $$('a.active', navList).forEach(function (a) { a.classList.remove('active'); });
+        var a = links[e.target.id];
+        if (a) a.classList.add('active');
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    IDS.forEach(function (id) { var s = document.getElementById(id); if (s) io.observe(s); });
+  });
+
+  /* ---------- Favicon theo màu đã chọn ---------- */
+  deco(function () {
+    var cs = getComputedStyle(root);
+    var c1 = cs.getPropertyValue('--dem').trim(), c2 = cs.getPropertyValue('--vang-kim').trim();
+    if (!c1 || !c2) return;
+    var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="' + c1 + '"/><path d="M32 10 38.4 24.4 54 26 42.2 36.4 45.6 52 32 44 18.4 52 21.8 36.4 10 26 25.6 24.4Z" fill="' + c2 + '"/></svg>';
+    $('#favicon').href = 'data:image/svg+xml,' + encodeURIComponent(svg);
+    var tc = $('meta[name="theme-color"]'); if (tc) tc.content = c1;
+  });
+
+  /* ---------- Tạm dừng chuyển động khi tab bị ẩn ---------- */
+  document.addEventListener('visibilitychange', function () { root.classList.toggle('paused', document.hidden); });
+})();
+</script>
+</body>
+</html>
