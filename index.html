@@ -46,7 +46,8 @@
 const SITE = {
   links: {
     form1: "https://forms.gle/ZqtJ9NWnsyGjdp1S8",   // link Google Form đăng ký nhận 4 trang tô thử
-    form2: "https://forms.gle/54wE2ZBh2vD79MtS8"    // link Google Form gửi tranh đã tô
+    form2: "https://forms.gle/54wE2ZBh2vD79MtS8",   // link Google Form gửi tranh đã tô
+    goatcounter: "alie"   // mã GoatCounter để đếm lượt xem (chỉ phần chữ trước .goatcounter.com, ví dụ "songsac"); để trống thì không đếm
   },
   images: {
     // Ảnh trên Google Drive: chia sẻ ở chế độ "Bất kỳ ai có đường liên kết", rồi dán nguyên link chia sẻ
@@ -595,8 +596,8 @@ button{font:inherit;color:inherit}
       <ol class="steps" id="stepList"></ol>
       <div class="cta">
         <div class="btn-row">
-          <a class="btn btn-main" data-link="form1"><span data-t="hero.button1"></span><i class="spark a" aria-hidden="true"></i><i class="spark b" aria-hidden="true"></i><i class="spark c" aria-hidden="true"></i></a>
-          <a class="btn btn-alt" data-link="form2"><span data-t="hero.button2"></span></a>
+          <a class="btn btn-main" data-link="form1" data-goatcounter-click="bam-nhan-to-thu" data-goatcounter-title="Bấm nút nhận 4 trang tô thử"><span data-t="hero.button1"></span><i class="spark a" aria-hidden="true"></i><i class="spark b" aria-hidden="true"></i><i class="spark c" aria-hidden="true"></i></a>
+          <a class="btn btn-alt" data-link="form2" data-goatcounter-click="bam-gui-tranh" data-goatcounter-title="Bấm nút gửi tranh đã tô"><span data-t="hero.button2"></span></a>
         </div>
       </div>
     </div>
@@ -1198,6 +1199,17 @@ button{font:inherit;color:inherit}
     var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="' + c1 + '"/><path d="M32 10 38.4 24.4 54 26 42.2 36.4 45.6 52 32 44 18.4 52 21.8 36.4 10 26 25.6 24.4Z" fill="' + c2 + '"/></svg>';
     $('#favicon').href = 'data:image/svg+xml,' + encodeURIComponent(svg);
     var tc = $('meta[name="theme-color"]'); if (tc) tc.content = c1;
+  });
+
+  /* ---------- Đếm lượt xem và lượt bấm nút bằng GoatCounter ---------- */
+  deco(function () {
+    var code = str(LK.goatcounter).replace(/^https?:\/\//, '').replace(/\.goatcounter\.com.*$/, '').replace(/[^\w-]/g, '');
+    if (!code) return;
+    var sc = document.createElement('script');
+    sc.async = true;
+    sc.src = 'https://gc.zgo.at/count.js';
+    sc.setAttribute('data-goatcounter', 'https://' + code + '.goatcounter.com/count');
+    document.body.appendChild(sc);
   });
 
   /* ---------- Tạm dừng chuyển động khi tab bị ẩn ---------- */
